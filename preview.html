@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMIS Engagement — Frontend Preview (Team Gig 'Em)</title>
+  <style>
+    :root {
+      --primary-color: #500000;
+      --secondary-color: #ffffff;
+      --bg-color: #0b0f14;
+      --surface-color: #121a24;
+      --text-color: #e6edf3;
+      --muted-text-color: #9fb0c0;
+      --danger-color: #ff5a5f;
+      --border-color: rgba(255, 255, 255, 0.12);
+      --radius: 14px;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: var(--font-sans); }
+    body {
+      background: radial-gradient(1200px 700px at 15% 5%, color-mix(in srgb, var(--primary-color) 30%, transparent), transparent 60%),
+                  radial-gradient(900px 600px at 85% 15%, color-mix(in srgb, var(--secondary-color) 18%, transparent), transparent 55%),
+                  var(--bg-color);
+      color: var(--text-color);
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1040px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 52px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: 0.3px; }
+    .pill {
+      display: inline-flex; padding: 8px 12px; border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: color-mix(in srgb, var(--surface-color) 78%, transparent);
+    }
+    .pill:hover { border-color: var(--primary-color); }
+    .card {
+      background: color-mix(in srgb, var(--surface-color) 86%, transparent);
+      border: 1px solid var(--border-color); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 18px;
+    }
+    .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+    .h1 { font-size: 30px; margin: 0 0 6px; }
+    .subtle { color: var(--muted-text-color); margin: 0; line-height: 1.45; }
+    .form { display: grid; gap: 12px; margin-top: 14px; }
+    .row { display: grid; gap: 6px; }
+    label { font-size: 13px; color: var(--muted-text-color); }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: color-mix(in srgb, var(--surface-color) 92%, transparent);
+      color: var(--text-color); outline: none;
+    }
+    input:focus, select:focus { border-color: color-mix(in srgb, var(--primary-color) 70%, white 20%); }
+    .btn {
+      appearance: none; border: 1px solid var(--border-color); border-radius: 12px;
+      padding: 10px 12px; cursor: pointer;
+      background: color-mix(in srgb, var(--primary-color) 70%, black 15%);
+      color: var(--text-color); font-weight: 650;
+    }
+    .btn.secondary { background: transparent; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .error { color: var(--danger-color); font-size: 13px; margin: 8px 0 0; }
+    .success { color: color-mix(in srgb, #2ecc71 75%, white 10%); font-size: 13px; margin: 8px 0 0; }
+    .hr { height: 1px; background: var(--border-color); margin: 14px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <span class="pill">CMIS</span>
+        <span>The Engagement Platform</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="pill" href="#home">Home</a>
+        <a class="pill" href="#login">Login</a>
+        <a class="pill" href="#register">Register</a>
+        <a class="pill" href="#handover">Graduation Handover</a>
+      </div>
+    </nav>
+
+    <div id="page-home" class="page active">
+      <div class="grid">
+        <div class="card">
+          <h1 class="h1">Welcome to CMIS Engagement Platform</h1>
+          <p class="subtle">Connect with opportunities, mentors, and events. Create an account or sign in to get started.</p>
+          <div class="hr"></div>
+          <a class="pill" href="#register">Create account</a>
+          <a class="pill" href="#login">Login</a>
+          <a class="pill" href="#handover">Graduation Handover</a>
+        </div>
+        <div class="card">
+          <p class="subtle">This is a <strong>static preview</strong>. Run <code>npm run dev</code> in <code>frontend/</code> for the full Svelte app.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-login" class="page">
+      <div class="grid">
+        <div class="card">
+          <h1 class="h1">Login</h1>
+          <form class="form" onsubmit="return false;">
+            <div class="row">
+              <label>Email</label>
+              <input type="email" placeholder="name@company.com" />
+            </div>
+            <div class="row">
+              <label>Password</label>
+              <input type="password" placeholder="Your password" />
+            </div>
+            <button type="button" class="btn">Sign in</button>
+            <a class="btn secondary" href="#register">Create account</a>
+          </form>
+        </div>
+        <div class="card">
+          <p class="subtle">Backend: <code>POST /auth/login</code></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-register" class="page">
+      <div class="grid">
+        <div class="card">
+          <h1 class="h1">Create your External account</h1>
+          <form class="form" onsubmit="return false;">
+            <div class="row">
+              <label>Email</label>
+              <input type="email" placeholder="name@company.com" />
+            </div>
+            <div class="row">
+              <label>Password</label>
+              <input type="password" placeholder="Minimum 8 characters" />
+            </div>
+            <div class="row">
+              <label>Confirm password</label>
+              <input type="password" placeholder="Re-enter password" />
+            </div>
+            <div class="hr"></div>
+            <div style="display: flex; align-items: center; gap: 8px; white-space: nowrap;">
+              <label for="formerStudentCheck" style="margin: 0;">I'm a former student</label>
+              <input type="checkbox" id="formerStudentCheck" onchange="toggleClassYear()" />
+            </div>
+            <div class="row" id="classYearRow" style="display: none;">
+              <label>Class Year *</label>
+              <input placeholder="'26 or 2026" />
+            </div>
+            <button type="button" class="btn">Create account</button>
+            <a class="btn secondary" href="#login">Already have an account?</a>
+          </form>
+        </div>
+        <div class="card">
+          <p class="subtle">Backend: <code>POST /auth/register</code></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-handover" class="page">
+      <div class="grid">
+        <div class="card">
+          <h1 class="h1">Graduation Handover</h1>
+          <p class="subtle">Link your External account to your old Student UIN. Transfers history and sets role to FORMER_STUDENT.</p>
+          <form class="form" onsubmit="return false;">
+            <div class="row">
+              <label>External account email</label>
+              <input type="email" placeholder="you@gmail.com" />
+            </div>
+            <div class="row">
+              <label>External account password</label>
+              <input type="password" placeholder="Your password" />
+            </div>
+            <div class="hr"></div>
+            <div class="row">
+              <label>Student UIN (9 digits)</label>
+              <input type="text" inputmode="numeric" placeholder="9-digit UIN" maxlength="9" />
+            </div>
+            <div class="row">
+              <label>Class Year</label>
+              <input placeholder="'26 or 2026" />
+            </div>
+            <button type="button" class="btn">Link my student history</button>
+          </form>
+        </div>
+        <div class="card">
+          <p class="subtle">Backend: <code>POST /handover/claim</code></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(function (el) { el.classList.remove('active'); });
+      var el = document.getElementById('page-' + id);
+      if (el) el.classList.add('active');
+    }
+    function onHash() {
+      var hash = (location.hash || '#home').slice(1);
+      showPage(hash || 'home');
+    }
+    function toggleClassYear() {
+      var checkbox = document.getElementById('formerStudentCheck');
+      var classYearRow = document.getElementById('classYearRow');
+      if (checkbox.checked) {
+        classYearRow.style.display = 'grid';
+      } else {
+        classYearRow.style.display = 'none';
+      }
+    }
+    window.addEventListener('hashchange', onHash);
+    onHash();
+  </script>
+</body>
+</html>
